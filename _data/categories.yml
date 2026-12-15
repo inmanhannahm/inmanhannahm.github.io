@@ -1,0 +1,7 @@
+# The filter tabs at the top of the Projects page, in order.
+- id: baja
+  label: Baja
+- id: coop
+  label: Co-op
+- id: school
+  label: School

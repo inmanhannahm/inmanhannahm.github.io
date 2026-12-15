@@ -1,0 +1,82 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+body_class: projects-page
+---
+<section class="wrap page-head">
+  <h1>Projects</h1>
+  <p class="page-lede">Everything I've designed, analyzed, or fixed, grouped by where I did it. Click any project to read the full write-up.</p>
+</section>
+
+<section class="wrap">
+  <div class="filters" role="toolbar" aria-label="Filter projects">
+    <div class="tabs">
+      <button class="tab active" data-filter="all">All <span>{{ site.projects.size }}</span></button>
+      {% for c in site.data.categories %}
+      {% assign csecs = site.data.sections | where: "category", c.id %}
+      {% assign ccount = 0 %}
+      {% for s in csecs %}{% assign n = site.projects | where: "section", s.id %}{% assign ccount = ccount | plus: n.size %}{% endfor %}
+      <button class="tab" data-filter="{{ c.id }}">{{ c.label }} <span>{{ ccount }}</span></button>
+      {% endfor %}
+    </div>
+    <div class="filters-right">
+    <div class="view-toggle" role="group" aria-label="Layout">
+      <button class="vt active" data-view="grid" aria-label="Grid view" title="Grid view"><svg viewBox="0 0 16 16" width="16" height="16"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg></button>
+      <button class="vt" data-view="list" aria-label="List view" title="List view"><svg viewBox="0 0 16 16" width="16" height="16"><rect x="1" y="1.5" width="5" height="5" rx="1.2"/><rect x="8" y="2.5" width="7" height="1.6" rx=".8"/><rect x="8" y="5" width="5" height="1.4" rx=".7"/><rect x="1" y="9.5" width="5" height="5" rx="1.2"/><rect x="8" y="10.5" width="7" height="1.6" rx=".8"/><rect x="8" y="13" width="5" height="1.4" rx=".7"/></svg></button>
+    </div>
+    <label class="skill-select">
+      <span>Skill</span>
+      <select id="skill-filter">
+        <option value="">Any skill</option>
+        {% for g in site.data.skills %}
+        <optgroup label="{{ g.group }}">
+          {% for s in g.skills %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+        </optgroup>
+        {% endfor %}
+      </select>
+    </label>
+    </div>
+  </div>
+  {% for c in site.data.categories %}
+  {% assign csecs = site.data.sections | where: "category", c.id %}
+  {% if csecs.size > 1 %}
+  <div class="subtabs" data-for="{{ c.id }}" hidden>
+    <button class="subtab active" data-section="">All {{ c.label | downcase }}</button>
+    {% for s in csecs %}<button class="subtab" data-section="{{ s.id }}" style="--accent: {{ s.color }}"><span class="dot"></span>{{ s.title }}</button>{% endfor %}
+  </div>
+  {% endif %}
+  {% endfor %}
+  <p class="filter-status" hidden></p>
+
+  <div class="proj-list view-grid">
+    {% for s in site.data.sections %}
+    {% assign items = site.projects | where: "section", s.id | sort: "order" %}
+    {% if items.size > 0 %}
+    <section class="proj-section" data-cat="{{ s.category }}" data-section="{{ s.id }}" style="--accent: {{ s.color }}">
+      <header class="proj-section-head">
+        <h2><span class="dot"></span>{{ s.title }}</h2>
+        <p>{{ s.subtitle }}</p>
+        <a class="section-about" href="{{ '/work/' | append: s.id | append: '/' | relative_url }}">About this role →</a>
+      </header>
+      <div class="proj-items">
+      {% for p in items %}
+      <a class="proj-row" href="{{ p.url | relative_url }}" data-skills="{{ p.skills | join: '|' }}">
+        <span class="proj-img"><img src="{{ p.image | relative_url }}" alt="" loading="lazy"></span>
+        <span class="proj-main">
+          <span class="proj-meta">{{ p.when }}{% if p.role %} · {{ p.role }}{% endif %}{% if p.status %} <em class="status">{{ p.status }}</em>{% endif %}</span>
+          <span class="proj-title">{{ p.title }}</span>
+          <span class="proj-sum">{{ p.summary }}</span>
+          <span class="mini-chips">{% for k in p.skills %}<span>{{ k }}</span>{% endfor %}</span>
+          <span class="proj-more">Read the project →</span>
+        </span>
+      </a>
+      {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+    {% endfor %}
+    <p class="empty" hidden>No projects match that filter yet. <button class="link-btn" data-clear>Clear filters</button></p>
+  </div>
+
+</section>

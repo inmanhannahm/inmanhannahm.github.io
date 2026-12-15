@@ -1,0 +1,85 @@
+---
+layout: default
+---
+{% assign sec = site.data.sections | where: "id", page.section | first %}
+{% assign p = page %}
+
+{% comment %} Build one ordered list of every project (section order, then "order") for prev/next {% endcomment %}
+{% assign ordered = "" | split: "" %}
+{% for s in site.data.sections %}
+  {% assign items = site.projects | where: "section", s.id | sort: "order" %}
+  {% assign ordered = ordered | concat: items %}
+{% endfor %}
+{% assign here = 0 %}
+{% for d in ordered %}{% if d.url == page.url %}{% assign here = forloop.index0 %}{% endif %}{% endfor %}
+{% assign last = ordered.size | minus: 1 %}
+{% if here > 0 %}{% assign prev_i = here | minus: 1 %}{% assign prev = ordered[prev_i] %}{% endif %}
+{% if here < last %}{% assign next_i = here | plus: 1 %}{% assign next = ordered[next_i] %}{% endif %}
+
+<article class="project" style="--accent: {{ sec.color }}">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="{{ '/projects/' | relative_url }}">Projects</a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ '/work/' | append: sec.id | append: '/' | relative_url }}">{{ sec.title }}</a>
+    </nav>
+
+    <header class="project-head">
+      <div class="project-head-text">
+        <p class="kicker"><span class="dot"></span>{{ sec.title }}</p>
+        <h1>{{ page.title }}</h1>
+        <p class="lede">{{ page.summary }}</p>
+        {% if page.skills %}
+        <ul class="chips">
+          {% for s in page.skills %}<li><a class="chip" href="{{ '/projects/' | relative_url }}?skill={{ s | uri_escape }}">{{ s }}</a></li>{% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      {% include project-facts.html %}
+    </header>
+
+    {% if page.image %}
+    <figure class="project-hero">
+      <button class="g-open" data-full="{{ page.image | relative_url }}" data-caption="{{ page.image_caption | default: page.title | escape }}"><img src="{{ page.image | relative_url }}" alt="{{ page.title }}"></button>
+      {% if page.image_caption %}<figcaption>{{ page.image_caption }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+
+    <div class="prose project-body">
+      {{ content }}
+    </div>
+
+    {% if page.gallery %}
+    <section class="gallery-wrap">
+      <h2 class="gallery-title">Photos</h2>
+      <div class="gallery">
+        {% for g in page.gallery %}
+        <figure class="g-item g-{{ g.size | default: 'third' }}">
+          <button class="g-open" data-full="{{ g.image | relative_url }}" data-caption="{{ g.caption | escape }}">
+            <img src="{{ g.image | relative_url }}" alt="{{ g.caption | default: page.title }}" loading="lazy">
+          </button>
+          {% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <nav class="pager" aria-label="More projects">
+      {% if prev %}
+      <a class="pager-link prev" href="{{ prev.url | relative_url }}"><span>← Previous</span><strong>{{ prev.title }}</strong></a>
+      {% else %}<span></span>{% endif %}
+      <a class="pager-all" href="{{ '/projects/' | relative_url }}">All projects</a>
+      {% if next %}
+      <a class="pager-link next" href="{{ next.url | relative_url }}"><span>Next →</span><strong>{{ next.title }}</strong></a>
+      {% else %}<span></span>{% endif %}
+    </nav>
+  </div>
+</article>
+
+<div class="lightbox" hidden role="dialog" aria-label="Photo viewer">
+  <button class="lb-close" aria-label="Close">×</button>
+  <button class="lb-prev" aria-label="Previous photo">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-next" aria-label="Next photo">›</button>
+</div>

@@ -1,0 +1,11 @@
+{% comment %}
+  Put a photo in the middle of a project write-up:
+  {% include figure.html src="/assets/images/projects/my-photo.jpg" caption="What it shows" %}
+  Two or three photos side by side: add  src2= caption2=  (and src3= caption3=)
+  Make it wider than the text: add  wide=true
+{% endcomment %}
+<div class="inline-figs{% if include.wide %} wide{% endif %}">
+<figure><button class="g-open" data-full="{{ include.src | relative_url }}" data-caption="{{ include.caption | escape }}"><img src="{{ include.src | relative_url }}" alt="{{ include.caption | escape }}" loading="lazy"></button>{% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}</figure>
+{% if include.src2 %}<figure><button class="g-open" data-full="{{ include.src2 | relative_url }}" data-caption="{{ include.caption2 | escape }}"><img src="{{ include.src2 | relative_url }}" alt="{{ include.caption2 | escape }}" loading="lazy"></button>{% if include.caption2 %}<figcaption>{{ include.caption2 }}</figcaption>{% endif %}</figure>{% endif %}
+{% if include.src3 %}<figure><button class="g-open" data-full="{{ include.src3 | relative_url }}" data-caption="{{ include.caption3 | escape }}"><img src="{{ include.src3 | relative_url }}" alt="{{ include.caption3 | escape }}" loading="lazy"></button>{% if include.caption3 %}<figcaption>{{ include.caption3 }}</figcaption>{% endif %}</figure>{% endif %}
+</div>

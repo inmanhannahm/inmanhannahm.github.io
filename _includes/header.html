@@ -1,0 +1,17 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, home">
+      <span class="brand-name" aria-hidden="true">{% include logo.html %}<span>annah Inman</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">Menu</button>
+    <nav class="site-nav" aria-label="Main">
+      <a href="{{ '/' | relative_url }}" {% if page.url == '/' or page.url == '/index.html' %}class="active"{% endif %}>Home</a>
+      <a href="{{ '/projects/' | relative_url }}" {% if page.url contains '/projects' %}class="active"{% endif %}>Projects</a>
+      <a href="{{ '/about/' | relative_url }}" {% if page.url contains '/about' %}class="active"{% endif %}>About</a>
+      <span class="nav-pills">
+        <a class="pill {% if page.url contains '/resume' %}active{% endif %}" href="{{ '/resume/' | relative_url }}">Resume</a>
+        <a class="pill" href="{{ site.portfolio_pdf | relative_url }}" target="_blank" rel="noopener" title="Opens my portfolio as a PDF">Portfolio <span aria-hidden="true">↗</span></a>
+      </span>
+    </nav>
+  </div>
+</header>

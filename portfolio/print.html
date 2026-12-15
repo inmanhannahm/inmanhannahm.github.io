@@ -1,0 +1,75 @@
+---
+layout: default
+title: Portfolio (print version)
+permalink: /portfolio/print/
+body_class: doc-page
+noindex: true
+---
+{% comment %}
+  PRINT VERSION of the portfolio. Nobody sees this page unless they type its address.
+  You use it to make portfolio.pdf:  open yourdomain.com/portfolio/print/ in Chrome,
+  click "Make PDF", save, then upload the file to assets/files/portfolio.pdf
+  To leave a project OUT, add   portfolio: false   to its details.
+{% endcomment %}
+
+<div class="wrap doc-toolbar">
+  <div>
+    <h1>Portfolio: print version</h1>
+    <p class="page-lede">This page is for making your portfolio PDF. Click <strong>Make PDF</strong>, choose <strong>Save as PDF</strong>, tick <strong>Background graphics</strong>, then upload the file as <code>assets/files/portfolio.pdf</code>.</p>
+  </div>
+  <div class="hero-actions">
+    <button class="btn btn-primary" data-print>Make PDF</button>
+    <a class="btn" href="{{ '/' | relative_url }}">Back to home</a>
+  </div>
+</div>
+
+<article class="sheet cover">
+  <p class="eyebrow">Engineering Portfolio</p>
+  <h2 class="cover-name">{{ site.title }}</h2>
+  <p class="cover-tag">{{ site.tagline }}</p>
+  <p class="cover-contact">
+    {% if site.email != "" %}{{ site.email }} · {% endif %}{{ site.url | remove: "https://" }}
+  </p>
+  <div class="toc">
+    {% for s in site.data.sections %}
+    {% assign items = site.projects | where: "section", s.id | sort: "order" %}
+    {% if items.size > 0 %}
+    <div class="toc-group" style="--accent: {{ s.color }}">
+      <h3><span class="dot"></span>{{ s.title }}</h3>
+      <ol>
+        {% for p in items %}{% unless p.portfolio == false %}<li><a href="#{{ p.slug }}">{{ p.title }}</a></li>{% endunless %}{% endfor %}
+      </ol>
+    </div>
+    {% endif %}
+    {% endfor %}
+  </div>
+</article>
+
+{% for s in site.data.sections %}
+{% assign items = site.projects | where: "section", s.id | sort: "order" %}
+{% for p in items %}
+{% unless p.portfolio == false %}
+{% assign sec = s %}
+<article class="sheet folio" id="{{ p.slug }}" style="--accent: {{ s.color }}">
+  <header class="folio-head">
+    <p class="kicker"><span class="dot"></span>{{ s.title }}</p>
+    <h2>{{ p.title }}</h2>
+    <p class="lede">{{ p.summary }}</p>
+  </header>
+  <div class="folio-grid">
+    <div class="folio-img"><img src="{{ p.image | relative_url }}" alt="{{ p.title }}"></div>
+    <div class="folio-side">
+      {% include project-facts.html %}
+      {% if p.skills %}<ul class="mini-chips">{% for k in p.skills %}<li>{{ k }}</li>{% endfor %}</ul>{% endif %}
+    </div>
+  </div>
+  <div class="prose folio-body">{{ p.content | markdownify }}</div>
+  {% if p.gallery %}
+  <div class="folio-photos">
+    {% for g in p.gallery limit: 3 %}<figure><img src="{{ g.image | relative_url }}" alt="{{ g.caption }}"><figcaption>{{ g.caption }}</figcaption></figure>{% endfor %}
+  </div>
+  {% endif %}
+</article>
+{% endunless %}
+{% endfor %}
+{% endfor %}

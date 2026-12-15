@@ -1,0 +1,120 @@
+---
+layout: default
+body_class: home
+---
+{% comment %} =========== HOME PAGE ===========
+  Text you'll probably want to edit is marked with ✏️
+{% endcomment %}
+
+<section class="hero wrap">
+  <div class="hero-text">
+    <p class="eyebrow">Mechanical Engineering · UBC</p> <!-- ✏️ -->
+    <h1 class="name-mark"><span class="sr-only">Hannah Inman</span><span aria-hidden="true">{% include logo.html %}annah Inman</span></h1>
+    <p class="hero-role">Suspension design, manufacturing, and the analysis in between.</p> <!-- ✏️ -->
+    <p class="hero-lede">
+      Suspension Lead on UBC Baja SAE, currently a manufacturing facilities operations
+      engineering intern at Seaspan. I take parts from first sketch through FEA to the machine shop, and I like
+      finding the simpler way to build things.
+    </p> <!-- ✏️ -->
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ '/projects/' | relative_url }}">See my projects</a>
+      <a class="btn" href="{{ '/resume/' | relative_url }}">Resume</a>
+      <a class="btn" href="{{ site.portfolio_pdf | relative_url }}" target="_blank" rel="noopener">Portfolio PDF ↗</a>
+    </div>
+  </div>
+  <figure class="hero-photo">
+    <!-- ✏️ Replace with your photo: put it in assets/images/me/ and change the file name here -->
+    <img src="{{ '/assets/images/me/hero.svg' | relative_url }}" alt="Photo of Hannah">
+    <figcaption>✏️ a caption for your photo</figcaption>
+  </figure>
+</section>
+
+<section class="wrap now">
+  <div class="now-card">
+    <p class="now-label">Currently</p>
+    <p>Engineering intern at <a href="{{ '/work/seaspan/' | relative_url }}">Seaspan</a></p>
+  </div>
+  <div class="now-card">
+    <p class="now-label">Leading</p>
+    <p>Suspension at <a href="{{ '/work/baja/' | relative_url }}">UBC Baja SAE</a></p>
+  </div>
+  <div class="now-card">
+    <p class="now-label">Building</p>
+    <p>The team's next off-road car</p> <!-- ✏️ -->
+  </div>
+</section>
+
+
+<section class="wrap block">
+  <div class="block-head">
+    <h2>Explore by area</h2>
+  </div>
+  <div class="area-grid">
+    {% for s in site.data.sections %}
+    {% assign n = site.projects | where: "section", s.id %}
+    <a class="area-card" href="{{ '/work/' | append: s.id | append: '/' | relative_url }}" style="--accent: {{ s.color }}">
+      <img src="{{ s.banner | relative_url }}" alt="" loading="lazy">
+      <span class="area-text">
+        <span class="area-title">{{ s.title }}</span>
+        <span class="area-sub">{{ s.subtitle }}</span>
+        <span class="area-link">About my work here · {{ n.size }} project{% if n.size != 1 %}s{% endif %} →</span>
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="block featured">
+  <div class="wrap block-head">
+    <h2>Featured projects</h2>
+    <a class="link-arrow" href="{{ '/projects/' | relative_url }}">All {{ site.projects.size }} projects →</a>
+  </div>
+  {% comment %} Projects with  featured: true  slide past here. Hover to pause and see details. {% endcomment %}
+  <div class="marquee" aria-label="Featured projects">
+    <div class="marquee-track">
+      {% for copy in (1..2) %}
+      {% for s in site.data.sections %}
+      {% assign fitems = site.projects | where: "section", s.id | where: "featured", true | sort: "order" %}
+      {% for p in fitems %}
+      <a class="mq-card" href="{{ p.url | relative_url }}" style="--accent: {{ s.color }}"{% if copy == 2 %} aria-hidden="true" tabindex="-1"{% endif %}>
+        <img src="{{ p.image | relative_url }}" alt="" loading="lazy">
+        <span class="mq-info">
+          <span class="mq-kicker"><span class="dot"></span>{{ s.title }}</span>
+          <span class="mq-title">{{ p.title }}</span>
+          <span class="mq-sum">{{ p.summary }}</span>
+        </span>
+      </a>
+      {% endfor %}
+      {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="wrap block toolbox">
+  <div class="block-head">
+    <h2>Toolbox</h2>
+    <p class="block-note">Click any skill to see the projects where I used it.</p>
+  </div>
+  <div class="toolbox-grid">
+    {% for g in site.data.skills %}
+    <div class="tool-group">
+      <h3>{{ g.group }}</h3>
+      <ul>
+        {% for s in g.skills %}
+        {% assign count = 0 %}
+        {% for p in site.projects %}{% if p.skills contains s %}{% assign count = count | plus: 1 %}{% endif %}{% endfor %}
+        {% if count > 0 %}
+        <li>
+          <a class="tool" href="{{ '/projects/' | relative_url }}?skill={{ s | uri_escape }}">
+            <span>{{ s }}</span>
+            <span class="tool-count" title="{{ count }} project{% if count != 1 %}s{% endif %}">{{ count }}</span>
+          </a>
+        </li>
+        {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+</section>

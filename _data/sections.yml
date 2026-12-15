@@ -1,0 +1,39 @@
+# ============================================================
+#  PROJECT SECTIONS — the groups your projects are organized into.
+#  They show up on the Projects page in THIS order.
+#
+#  id:        short name. Each project's "section:" must match one of these.
+#  category:  which filter tab it lives under (baja, coop, or school)
+#  color:     the accent colour for that section
+#  banner:    the photo on its card in "Explore by area" on the home page
+#
+#  When you start a new co-op, copy a block and change it.
+# ============================================================
+
+- id: baja
+  title: UBC Baja SAE
+  subtitle: Suspension Lead
+  category: baja
+  color: "#B4532A"
+  banner: /assets/images/areas/baja.svg
+
+- id: seaspan
+  title: Seaspan
+  subtitle: Manufacturing Facilities Operations Engineering
+  category: coop
+  color: "#6E6B3B"
+  banner: /assets/images/areas/seaspan.jpg
+
+- id: typeone
+  title: Type One Energy
+  subtitle: Engineering intern
+  category: coop
+  color: "#C08A2E"
+  banner: /assets/images/areas/typeone.svg
+
+- id: school
+  title: School projects
+  subtitle: UBC Mechanical Engineering coursework
+  category: school
+  color: "#8A5A44"
+  banner: /assets/images/areas/school.svg

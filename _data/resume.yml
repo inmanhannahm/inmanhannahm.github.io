@@ -1,0 +1,66 @@
+# ============================================================
+#  RESUME — edit this file to update your resume page.
+#  The Resume page AND its "Download PDF" button both use it.
+#
+#  Rules for this file (YAML):
+#   - keep the indentation (spaces, not tabs) exactly as it is
+#   - every bullet starts with "- "
+#   - if a line has a colon ( : ) in the text, wrap it in "quotes"
+#  ✏️ Everything below is placeholder — replace with your real info.
+# ============================================================
+
+name: Hannah Inman
+headline: Mechanical Engineering Student · Suspension Lead, UBC Baja SAE
+location: Vancouver, BC
+updated: December 2026
+
+education:
+  - school: University of British Columbia
+    degree: Bachelor of Applied Science, Mechanical Engineering
+    when: 2022 – 2027 (expected)
+    details:
+      - "Relevant courses: Mechanics of Materials, Machine Design, Heat Transfer, Dynamics"
+
+experience:
+  - title: Manufacturing Facilities Operations Engineering Intern
+    org: Seaspan Shipyards
+    where: North Vancouver, BC
+    when: 2026 – present
+    bullets:
+      - Led the requirements and rollout plan for a security access control system for the JSS2 site
+      - Built an Excel model to analyze VOC paint fume measurements and recommend ventilation changes
+      - Redesigned hazardous chemical storage layout to meet code and cut walking distance for crews
+      - Mapped and streamlined the test and trials workflow, reducing handoffs between departments
+
+  - title: Engineering Intern
+    org: Type One Energy
+    where: City, Province
+    when: 2025
+    bullets:
+      - Designed and toleranced a corner cube retroreflector mount for an optical alignment system
+      - Ran thermal analysis and designed shielding for a spectroscopic camera near high heat loads
+
+teams:
+  - title: Suspension Lead
+    org: UBC Baja SAE
+    when: 2024 – present
+    bullets:
+      - Lead a subteam of members designing the front and rear suspension for the team's new car
+      - Own suspension geometry targets and review member designs and FEA
+      - Designed the lower control arm and rear knuckle, from CAD through manufacturing
+
+projects:
+  - title: Magnetic Levitation Device
+    when: 2024
+    text: Built a feedback-controlled maglev device with a Hall sensor and electromagnet
+  - title: Water-Shooting RC Car
+    when: 2023
+    text: Designed and built an RC car with an onboard pump and aimable water turret
+
+skills:
+  - label: CAD
+    items: SolidWorks, Fusion 360, AutoCAD, GD&T
+  - label: Analysis
+    items: FEA, thermal analysis, MATLAB, Excel
+  - label: Manufacturing
+    items: CNC machining, welding & fabrication, 3D printing, DFM

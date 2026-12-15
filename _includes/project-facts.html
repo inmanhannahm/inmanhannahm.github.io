@@ -1,0 +1,7 @@
+{% comment %} Facts box used on project pages and in the portfolio. Expects `p` and `sec`. {% endcomment %}
+<dl class="facts">
+  {% if p.role %}<div><dt>Role</dt><dd>{{ p.role }}</dd></div>{% endif %}
+  {% if p.when %}<div><dt>When</dt><dd>{{ p.when }}</dd></div>{% endif %}
+  {% if p.team %}<div><dt>Team</dt><dd>{{ p.team }}</dd></div>{% endif %}
+  {% if p.status %}<div><dt>Status</dt><dd>{{ p.status }}</dd></div>{% endif %}
+</dl>

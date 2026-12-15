@@ -1,0 +1,78 @@
+---
+layout: default
+---
+{% assign sec = site.data.sections | where: "id", page.section | first %}
+{% assign items = site.projects | where: "section", page.section | sort: "order" %}
+
+<section class="area-hero" style="--accent: {{ sec.color }}">
+  <img src="{{ sec.banner | relative_url }}" alt="">
+  <div class="wrap area-hero-text">
+    <nav class="crumbs crumbs-light" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}">Home</a><span aria-hidden="true">/</span><span>{{ sec.title }}</span>
+    </nav>
+    <h1>{{ sec.title }}</h1>
+    <p>{{ page.role }}</p>
+  </div>
+</section>
+
+<section class="wrap area-body" style="--accent: {{ sec.color }}">
+  <div class="area-overview">
+    <div class="prose">{{ content }}</div>
+    {% if page.highlights %}
+    <div class="highlights">
+      <h2>Highlights</h2>
+      <ul>{% for h in page.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+  </div>
+  <aside class="area-side">
+  <dl class="facts area-facts">
+    {% if page.role %}<div><dt>Role</dt><dd>{{ page.role }}</dd></div>{% endif %}
+    {% if page.when %}<div><dt>When</dt><dd>{{ page.when }}</dd></div>{% endif %}
+    {% if page.where %}<div><dt>Where</dt><dd>{{ page.where }}</dd></div>{% endif %}
+    {% if page.team %}<div><dt>Team</dt><dd>{{ page.team }}</dd></div>{% endif %}
+  </dl>
+  {% if page.skills %}
+  <div class="area-skills">
+    <h2>Skills I built here</h2>
+    <ul class="chips">{% for k in page.skills %}<li><span class="chip">{{ k }}</span></li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+  </aside>
+</section>
+
+{% if page.gallery %}
+<section class="wrap gallery-wrap">
+  <div class="gallery">
+    {% for g in page.gallery %}
+    <figure class="g-item g-{{ g.size | default: 'third' }}">
+      <button class="g-open" data-full="{{ g.image | relative_url }}" data-caption="{{ g.caption | escape }}"><img src="{{ g.image | relative_url }}" alt="{{ g.caption }}" loading="lazy"></button>
+      {% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+<div class="lightbox" hidden role="dialog" aria-label="Photo viewer">
+  <button class="lb-close" aria-label="Close">×</button>
+  <button class="lb-prev" aria-label="Previous photo">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-next" aria-label="Next photo">›</button>
+</div>
+{% endif %}
+
+<section class="wrap area-projects" style="--accent: {{ sec.color }}">
+  <div class="block-head">
+    <h2>Projects</h2>
+    <a class="link-arrow" href="{{ '/projects/' | relative_url }}?section={{ sec.id }}">See them on the projects page →</a>
+  </div>
+  <div class="area-proj-grid">
+    {% for p in items %}
+    <a class="feature-card" href="{{ p.url | relative_url }}">
+      <div class="feature-img"><img src="{{ p.image | relative_url }}" alt="" loading="lazy"></div>
+      <p class="kicker"><span class="dot"></span>{{ p.when }}</p>
+      <h3>{{ p.title }}</h3>
+      <p>{{ p.summary }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>

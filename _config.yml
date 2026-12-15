@@ -1,0 +1,49 @@
+# ============================================================
+#  SITE SETTINGS — edit the lines below, then commit.
+#  (Changes to THIS file can take ~2 minutes to show up.)
+# ============================================================
+
+title: Hannah Inman
+tagline: Mechanical engineering · suspension, manufacturing & making things work
+description: Portfolio of Hannah Inman — suspension design, manufacturing, and facilities engineering.
+
+# Your contact links (leave a line blank like  github: ""  to hide it)
+email: hannah@example.com
+linkedin: https://www.linkedin.com/in/your-handle
+github: ""
+
+# Your PDFs. Upload them to assets/files/ with these exact names
+# (or change the names here). The "Download PDF" buttons open these.
+resume_pdf: /assets/files/resume.pdf
+portfolio_pdf: /assets/files/portfolio.pdf
+
+# Your domain, e.g. https://hannahinman.com  (no slash at the end)
+url: "https://yourdomain.com"
+baseurl: ""
+
+# ---------- You shouldn't need to touch anything below ----------
+markdown: kramdown
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+  areas:
+    output: true
+    permalink: /work/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+  - scope:
+      path: ""
+      type: areas
+    values:
+      layout: area
+
+exclude:
+  - README.md
+  - SETUP-GUIDE.md

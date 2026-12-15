@@ -1,0 +1,66 @@
+---
+layout: default
+title: About
+permalink: /about/
+body_class: about-page
+---
+{% comment %} ✏️ Edit the text in this file. Photos go in assets/images/me/ {% endcomment %}
+
+<section class="wrap about-intro">
+  <div class="prose">
+    <p class="eyebrow">About me</p>
+    <h1>Engineer who likes to get her hands dirty.</h1>
+    <p>
+      ✏️ Placeholder: I'm a mechanical engineering student at UBC who got hooked on vehicle dynamics
+      the first time I watched a Baja car land a jump. These days I lead the suspension subteam,
+      where I get to own a design from the first sketch to the part on the car.
+    </p>
+  </div>
+  <figure class="snap">
+    <img src="{{ '/assets/images/me/about-2.svg' | relative_url }}" alt="Hannah">
+    <figcaption>✏️ portrait caption</figcaption>
+  </figure>
+</section>
+
+<section class="about-band">
+  <div class="wrap about-split">
+    <figure class="snap">
+      <img src="{{ '/assets/images/me/about-1.svg' | relative_url }}" alt="Hannah in the shop">
+      <figcaption>✏️ in the shop</figcaption>
+    </figure>
+    <div class="prose">
+      <h2>What I work on</h2>
+      <p>
+        ✏️ Placeholder: In my internships I've worked on everything from thermal protection for a spectroscopic
+        camera to facilities projects at a working shipyard. The common thread is that I like to understand
+        how things actually get built and used, not just how they look in CAD.
+      </p>
+      <p><a class="link-arrow" href="{{ '/projects/' | relative_url }}">See my projects →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap about-split about-split-rev">
+  <div class="prose">
+    <h2>Outside of engineering</h2>
+    <p>✏️ Placeholder: a few lines about your hobbies and what you do for fun.</p>
+  </div>
+  <div class="snap-pair">
+    <figure class="snap"><img src="{{ '/assets/images/me/about-3.svg' | relative_url }}" alt=""><figcaption>✏️ hobby 1</figcaption></figure>
+    <figure class="snap"><img src="{{ '/assets/images/me/about-4.svg' | relative_url }}" alt=""><figcaption>✏️ hobby 2</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap about-contact-wrap">
+  <div class="about-contact">
+    <div>
+      <h2>Say hi</h2>
+      <p>I'm always happy to chat about internships, suspension, or projects.</p>
+    </div>
+    <div class="hero-actions">
+      {% if site.email != "" %}<a class="btn btn-primary" href="mailto:{{ site.email }}">Email me</a>{% endif %}
+      {% if site.linkedin != "" %}<a class="btn" href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+      <a class="btn" href="{{ '/resume/' | relative_url }}">Resume</a>
+    </div>
+  </div>
+</section>

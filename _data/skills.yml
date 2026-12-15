@@ -1,0 +1,36 @@
+# ============================================================
+#  SKILLS — shown in the "Toolbox" on the home page.
+#  Each skill becomes a button that shows every project using it.
+#  The spelling here must match the "skills:" list in your project
+#  files exactly (capitals included) for the counts to work.
+# ============================================================
+
+- group: Design & CAD
+  skills:
+    - SolidWorks
+    - Fusion 360
+    - AutoCAD
+    - GD&T
+    - Suspension geometry
+
+- group: Analysis
+  skills:
+    - FEA
+    - Hand calcs
+    - Thermal analysis
+    - MATLAB
+    - Excel / data analysis
+
+- group: Making things
+  skills:
+    - CNC machining
+    - Welding & fabrication
+    - 3D printing
+    - Arduino & electronics
+    - DFM
+
+- group: Operations
+  skills:
+    - Process improvement
+    - Safety & compliance
+    - Project management

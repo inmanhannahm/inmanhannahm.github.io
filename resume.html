@@ -1,0 +1,94 @@
+---
+layout: default
+title: Resume
+permalink: /resume/
+body_class: resume-page
+---
+{% comment %}
+  The text comes from _data/resume.yml — edit that file, not this one.
+  The "Download PDF" button opens the file set as resume_pdf in _config.yml.
+{% endcomment %}
+{% assign r = site.data.resume %}
+
+<section class="wrap resume-wrap">
+  <aside class="resume-side">
+    <div class="side-card">
+      <h1>{{ r.name }}</h1>
+      <p class="resume-headline">{{ r.headline }}</p>
+      <ul class="contact-list">
+        <li>{{ r.location }}</li>
+        {% if site.email != "" %}<li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
+        {% if site.linkedin != "" %}<li><a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a></li>{% endif %}
+      </ul>
+      <a class="btn btn-primary btn-block" href="{{ site.resume_pdf | relative_url }}" target="_blank" rel="noopener">Download PDF</a>
+      <p class="updated">Last updated {{ r.updated }}</p>
+    </div>
+    <div class="side-card">
+      <h2>Skills</h2>
+      {% for s in r.skills %}
+      <div class="skill-block">
+        <h3>{{ s.label }}</h3>
+        <p>{{ s.items }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </aside>
+
+  <div class="resume-main">
+    <section class="r-section">
+      <h2>Experience</h2>
+      {% for e in r.experience %}
+      <div class="r-entry">
+        <div class="r-when">{{ e.when }}</div>
+        <div>
+          <h3>{{ e.title }}</h3>
+          <p class="r-org">{{ e.org }}{% if e.where %} · {{ e.where }}{% endif %}</p>
+          <ul>{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+        </div>
+      </div>
+      {% endfor %}
+    </section>
+
+    <section class="r-section">
+      <h2>Design team</h2>
+      {% for e in r.teams %}
+      <div class="r-entry">
+        <div class="r-when">{{ e.when }}</div>
+        <div>
+          <h3>{{ e.title }}</h3>
+          <p class="r-org">{{ e.org }}</p>
+          <ul>{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+        </div>
+      </div>
+      {% endfor %}
+    </section>
+
+    <section class="r-section">
+      <h2>Education</h2>
+      {% for e in r.education %}
+      <div class="r-entry">
+        <div class="r-when">{{ e.when }}</div>
+        <div>
+          <h3>{{ e.school }}</h3>
+          <p class="r-org">{{ e.degree }}</p>
+          {% if e.details %}<ul>{% for d in e.details %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </section>
+
+    <section class="r-section">
+      <h2>Projects</h2>
+      {% for e in r.projects %}
+      <div class="r-entry">
+        <div class="r-when">{{ e.when }}</div>
+        <div>
+          <h3>{{ e.title }}</h3>
+          <p>{{ e.text }}</p>
+        </div>
+      </div>
+      {% endfor %}
+      <p><a class="link-arrow" href="{{ '/projects/' | relative_url }}">See all projects with photos →</a></p>
+    </section>
+  </div>
+</section>
