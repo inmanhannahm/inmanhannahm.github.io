@@ -15,7 +15,8 @@
   subtitle: Suspension Lead
   category: baja
   color: "#B4532A"
-  banner: /assets/images/areas/baja.JPG
+  banner: /assets/images/areas/your-baja-photo.jpg
+  banner_position: "center 85%"
 
 - id: seaspan
   title: Seaspan
