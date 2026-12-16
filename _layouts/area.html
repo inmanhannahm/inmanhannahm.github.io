@@ -4,9 +4,7 @@ layout: default
 {% assign sec = site.data.sections | where: "id", page.section | first %}
 {% assign items = site.projects | where: "section", page.section | sort: "order" %}
 
-<section class="area-hero" style="--accent: {{ sec.color }}{% if sec.banner_height %}; height: {{ sec.banner_height }}{% endif %}">  <img src="{{ sec.banner | relative_url }}" alt="" style="object-position: {{ sec.banner_position | default: 'center' }}">
-  <div class="wrap area-hero-text">
-    <nav class="crumbs crumbs-light" aria-label="Breadcrumb">
+<section class="area-hero" style="--accent: {{ sec.color }}{% if sec.banner_height %}; height: {{ sec.banner_height }}{% endif %}">  <img src="{{ sec.page_banner | default: sec.banner | relative_url }}" alt="" style="object-position: {{ sec.banner_position | default: 'center' }}">
       <a href="{{ '/' | relative_url }}">Home</a><span aria-hidden="true">/</span><span>{{ sec.title }}</span>
     </nav>
     <h1>{{ sec.title }}</h1>
