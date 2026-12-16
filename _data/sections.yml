@@ -17,7 +17,7 @@
   color: "#B4532A"
   banner: /assets/images/areas/baja.JPG
   banner_position: "center 85%"
-  banner_height: 80vh
+  banner_height: 60vh
   page_banner: /assets/images/areas/baja_wide.JPG
 
 - id: seaspan
