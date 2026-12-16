@@ -17,7 +17,7 @@
   color: "#B4532A"
   banner: /assets/images/areas/baja.JPG
   banner_position: "center 85%"
-  page_banner: /assets/images/areas/baja-wide.jpg
+  page_banner: /assets/images/areas/baja-wide.JPG
 
 - id: seaspan
   title: Seaspan
