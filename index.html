@@ -53,8 +53,7 @@ body_class: home
     {% for s in site.data.sections %}
     {% assign n = site.projects | where: "section", s.id %}
     <a class="area-card" href="{{ '/work/' | append: s.id | append: '/' | relative_url }}" style="--accent: {{ s.color }}">
-      <img src="{{ s.banner | relative_url }}" alt="" loading="lazy">
-      <span class="area-text">
+      <img src="{{ s.banner | relative_url }}" alt="" loading="lazy" style="object-position: {{ s.card_position | default: 'center' }}">      <span class="area-text">
         <span class="area-title">{{ s.title }}</span>
         <span class="area-sub">{{ s.subtitle }}</span>
         <span class="area-link">About my work here · {{ n.size }} project{% if n.size != 1 %}s{% endif %} →</span>
